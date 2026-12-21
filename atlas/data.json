@@ -1,0 +1,189 @@
+[
+  {
+    "name": "Autoflow Engine",
+    "Subtitle": "Scratch-Built Workflow Automation",
+    "Category": "Systems • Grade: S+",
+    "Layout Span": "wide (2 columns)",
+    "Metrics Label": "Redis + BullMQ • MySQL",
+    "Link": "https://github.com/jitendra-io",
+    "Tech Stack": "Node.js, Express, Sequelize, MySQL, Redis, BullMQ",
+    "Description": "Modular monolith automation engine inspired by n8n and Zapier. Orchestrates multi-step DAG executions, retries, and webhook triggers using persistent queues."
+  },
+  {
+    "name": "Upper Store",
+    "Subtitle": "Software & App Distribution Platform",
+    "Category": "Platform • Grade: S",
+    "Layout Span": "tall (2 rows)",
+    "Metrics Label": "upperstore.pages.dev",
+    "Link": "https://upperstore.pages.dev",
+    "Official Icon": "https://upperstore.pages.dev/logo.jpg",
+    "Tech Stack": "React, TypeScript, Node.js, Google OAuth, Cloudflare",
+    "Description": "Custom app storefront with a Developer Studio, VIP Club, Google OAuth, Cloudflare DNS routing, and a 400px slide-over live detail drawer."
+  },
+  {
+    "name": "Backend Ledger",
+    "Subtitle": "Double-Entry Transaction Core",
+    "Category": "Backend • Grade: S",
+    "Layout Span": "standard",
+    "Metrics Label": "Atomic ACID Flows",
+    "Link": "https://github.com/jitendra-io",
+    "Tech Stack": "Node.js, MongoDB Atlas, Express, Swagger",
+    "Description": "Transactional ledger and banking API architecture designed for atomic balance updates, audit trails, and high-integrity MongoDB Atlas clusters."
+  },
+  {
+    "name": "OSINT Spatial Mapper",
+    "Subtitle": "CHAKRAVYUH 1.0 Grand Finalist",
+    "Category": "Hackathon • Grade: A+",
+    "Layout Span": "standard",
+    "Metrics Label": "National Hackathon Finalist",
+    "Tech Stack": "Python, JavaScript, REST APIs, Mapping",
+    "Description": "Built in 36 hours leading Team SIREX—correlates open-source intelligence feeds onto an interactive geospatial dashboard."
+  },
+  {
+    "name": "Backend & Queues",
+    "Subtitle": "High-Throughput APIs",
+    "Category": "Backend • Grade: S",
+    "Layout Span": "wide",
+    "Metrics Label": "Node.js • Python • Redis",
+    "Tech Stack": "TypeScript, Node.js, Python, Express, BullMQ, ioredis",
+    "Description": "Designing schemas from scratch, rate-limited Express APIs, asynchronous BullMQ workers, and Upstash/ioredis caching layers."
+  },
+  {
+    "name": "Data Persistence",
+    "Subtitle": "Relational & Document Stores",
+    "Category": "Systems • Grade: S+",
+    "Layout Span": "standard",
+    "Metrics Label": "MySQL • MongoDB",
+    "Tech Stack": "MySQL, Sequelize, MongoDB, SQL",
+    "Description": "Normalized MySQL schemas with Sequelize migrations alongside flexible MongoDB Atlas aggregations and indexing."
+  },
+  {
+    "name": "Interface Craft",
+    "Subtitle": "Minimalist & Tactile Web UI",
+    "Category": "Platform • Grade: S",
+    "Layout Span": "standard",
+    "Metrics Label": "React • Vite • TS",
+    "Tech Stack": "React, TypeScript, Vite, CSS3",
+    "Description": "Custom design systems with hardware-accelerated CSS animations, fluid layouts, and zero generic template bloat."
+  },
+  {
+    "name": "Containers & Edge",
+    "Subtitle": "Deployment & Observability",
+    "Category": "Systems • Grade: S+",
+    "Layout Span": "wide",
+    "Metrics Label": "Docker • Linux • Swagger",
+    "Tech Stack": "Docker, Hetzner, Cloudflare, Postman, Git",
+    "Description": "Dockerized workloads, Linux server administration on Hetzner, Cloudflare DNS/tunnels, and OpenAPI/Swagger documentation."
+  },
+  {
+    "name": "PersonalOS Bridge",
+    "Subtitle": "Self-Hosted AI Task Orchestrator",
+    "Category": "AI / Tooling • Grade: A+",
+    "Layout Span": "wide",
+    "Metrics Label": "Docker • FastAPI • n8n",
+    "Tech Stack": "Docker, FastAPI, Node.js, Gemini API, Tailscale",
+    "Description": "Local Dockerized agent stack combining Gemini API, WhatsApp approval bridges, and ADB device automation with strict code-enforced safety guards."
+  },
+  {
+    "name": "Upper Player",
+    "Subtitle": "Lightweight Media Experience",
+    "Category": "Platform • Grade: S",
+    "Layout Span": "standard",
+    "Metrics Label": "Upper Ecosystem",
+    "Tech Stack": "TypeScript, React, Media APIs",
+    "Description": "Companion media player designed under the Upper ecosystem with clean playback controls and minimal resource overhead."
+  },
+  {
+    "name": "Team FIRMIFIERS",
+    "Subtitle": "Smart India Hackathon Lead",
+    "Category": "Hackathon • Grade: A+",
+    "Layout Span": "standard",
+    "Metrics Label": "Team Lead • SIH 2025",
+    "Tech Stack": "System Design, Full-Stack, Prototyping",
+    "Description": "Led architecture and problem-statement prototyping for SIH 2025 (PS SIH25075), coordinating backend and UI delivery."
+  },
+  {
+    "name": "10th",
+    "Period": "2021",
+    "Role / Title": "Secondary School (Class X)",
+    "Organization": "Secondary School • Board Examination ",
+    "Summary": "Built strong analytical fundamentals in mathematics and science while discovering an early interest in logic and computers.",
+    "Tags": "Mathematics, Science, Logic, Class X"
+  },
+  {
+    "name": "12th",
+    "Period": "2021 — 2023",
+    "Role / Title": "Higher Secondary (Class XII • Science)",
+    "Organization": "Higher Secondary School • PCM Stream ",
+    "Summary": "Deepened quantitative foundations across Physics, Chemistry, and Mathematics alongside computer fundamentals before entering engineering.",
+    "Tags": "PCM, Physics, Math, Class XII"
+  },
+  {
+    "name": "B.Tech",
+    "Period": "2023 — 2027",
+    "Role / Title": "B.Tech in Computer Science & Engineering",
+    "Organization": "GIET, Bhubaneswar • 8.4 CGPA",
+    "Summary": "Focused on distributed systems, containers & Kubernetes, software project management, DBMS, and data structures & algorithms.",
+    "Tags": "DSA, Docker, Microservices, DBMS"
+  },
+  {
+    "name": "Intern I",
+    "Period": "2025",
+    "Role / Title": "MERN Stack Developer Intern",
+    "Organization": "Main Flow Services & Technologies",
+    "Summary": "Delivered interactive dashboards and MongoDB/Express REST APIs across an 8-week remote engineering sprint.",
+    "Tags": "MongoDB, Express, React, Node.js"
+  },
+  {
+    "name": "Intern II",
+    "Period": "Jun 2026 — Aug 2026",
+    "Role / Title": "Python Full-Stack Developer Intern",
+    "Organization": "Qlith Innovation Pvt Ltd • Bhubaneswar",
+    "Summary": "Built end-to-end Python web modules, REST endpoints, and relational database integrations in a fast-paced product cycle.",
+    "Tags": "Python, REST APIs, SQL, Full-Stack"
+  },
+  {
+    "name": "First Job",
+    "Period": "Aug 2026 — Present",
+    "Role / Title": "Full-Stack & Backend Systems Developer",
+    "Organization": "Production Engineering • First Role",
+    "Summary": "Architecting backend services, workflow queues, and Linux/Hetzner deployments while shipping reliable full-stack web applications.",
+    "Tags": "Node.js, TypeScript, Redis, Docker"
+  },
+  {
+    "name": "Modular Monolith + BullMQ Retry Workers",
+    "Domain": "Distributed",
+    "Status": "In Production",
+    "Context": "Multi-step DAG workflows in Autoflow needed reliable retries, backoff, and webhook triggers without the operational overhead of full microservices.",
+    "Decision": "Run a single Express + TypeScript codebase split into domain modules, offloading asynchronous steps to Redis-backed BullMQ queues with exponential backoff.",
+    "Trade-off": "Redis becomes a critical dependency for async durability, mitigated via AOF persistence and dead-letter queue inspection.",
+    "Stack": "Node.js, Redis, BullMQ, MySQL"
+  },
+  {
+    "name": "Double-Entry Atomic Ledger Flows",
+    "Domain": "Data",
+    "Status": "Accepted",
+    "Context": "Mutable balance columns drift under concurrent transfers and make reconciliation painful when partial failures happen.",
+    "Decision": "Enforce append-only debit/credit journal entries inside ACID transactions, deriving authoritative balances from immutable ledger rows.",
+    "Trade-off": "Higher write amplification and strict schema discipline, traded for auditable integrity and zero phantom balances.",
+    "Stack": "MongoDB Atlas, ACID Transactions, Express, Swagger"
+  },
+  {
+    "name": "Cloudflare Edge + Hetzner Container Ops",
+    "Domain": "Infra",
+    "Status": "In Production",
+    "Context": "Shipping side platforms and APIs required predictable low hosting costs, fast TLS termination, and clean DNS routing.",
+    "Decision": "Terminate TLS and DNS at Cloudflare, route APIs through reverse-proxied Docker containers on Linux/Hetzner, and keep static frontends on edge CDN.",
+    "Trade-off": "Manual server hardening and Docker Compose orchestration instead of managed PaaS magic, yielding full control and lower latency.",
+    "Stack": "Cloudflare, Docker, Hetzner, Linux"
+  },
+  {
+    "name": "Code-Enforced Safety Guards for AI Bridges",
+    "Domain": "AI Safety",
+    "Status": "Evolving",
+    "Context": "Self-hosted AI agents controlling messaging or device automation must never execute destructive commands solely on LLM confidence.",
+    "Decision": "Wrap every tool invocation behind deterministic allow-lists, human-in-the-loop WhatsApp approval gates, and structured audit logs.",
+    "Trade-off": "Adds an extra approval step for sensitive actions, preventing silent unintended side effects on real devices.",
+    "Stack": "FastAPI, Gemini API, n8n, Tailscale"
+  }
+]
