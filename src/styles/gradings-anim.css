@@ -1,0 +1,185 @@
+/* Archival Paper Color-Grading Presets */
+.grading-vellum {
+  --accent-1: #c49a6c;
+  --accent-2: #a89984;
+  --accent-3: #8e7e6c;
+  --pill-bg: rgba(196, 154, 108, 0.14);
+}
+.theme-glacial.grading-vellum {
+  --accent-1: #8a6642;
+  --accent-2: #6e5f4f;
+  --accent-3: #5c5044;
+  --pill-bg: rgba(138, 102, 66, 0.11);
+}
+
+.grading-sage {
+  --accent-1: #8aa896;
+  --accent-2: #7b969c;
+  --accent-3: #a3b09c;
+  --pill-bg: rgba(138, 168, 150, 0.14);
+}
+.theme-glacial.grading-sage {
+  --accent-1: #4f6e5c;
+  --accent-2: #4c6469;
+  --accent-3: #5f6e58;
+  --pill-bg: rgba(79, 110, 92, 0.11);
+}
+
+.grading-slate {
+  --accent-1: #869cb0;
+  --accent-2: #a0aab5;
+  --accent-3: #8c929c;
+  --pill-bg: rgba(134, 156, 176, 0.14);
+}
+.theme-glacial.grading-slate {
+  --accent-1: #4a5e70;
+  --accent-2: #5d6873;
+  --accent-3: #545961;
+  --pill-bg: rgba(74, 94, 112, 0.11);
+}
+
+.grading-clay {
+  --accent-1: #be867c;
+  --accent-2: #c4a186;
+  --accent-3: #9f8981;
+  --pill-bg: rgba(190, 134, 124, 0.14);
+}
+.theme-glacial.grading-clay {
+  --accent-1: #8a544a;
+  --accent-2: #85664e;
+  --accent-3: #6b5851;
+  --pill-bg: rgba(138, 84, 74, 0.11);
+}
+
+/* Calm Archival Paper Edge on Hero & Hovered Cards (no neon spin) */
+.hero-panel {
+  border-color: color-mix(in srgb, var(--accent-1) 30%, var(--glass-border));
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+
+.liquid-card:hover {
+  border-color: color-mix(in srgb, var(--accent-1) 42%, var(--glass-border));
+  box-shadow: var(--glass-rim), 0 18px 40px rgba(20, 16, 12, 0.18);
+}
+
+.theme-glacial .liquid-card:hover {
+  box-shadow: var(--glass-rim), 0 14px 32px rgba(58, 48, 36, 0.12);
+}
+
+/* Crisp Paper Gradient Title (static to avoid per-frame CPU text repaints) */
+.gradient-water {
+  background: linear-gradient(
+    110deg,
+    var(--accent-1) 0%,
+    var(--accent-2) 55%,
+    var(--accent-3, var(--accent-1)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Grading Mood Bar */
+.grading-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(128, 114, 96, 0.08);
+  border: 1px solid var(--glass-border);
+}
+
+.grading-icon {
+  color: var(--text-muted);
+  margin-right: 0.1rem;
+}
+
+.grading-swatch {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 252, 246, 0.45);
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-liquid), box-shadow 0.22s ease;
+}
+
+.theme-glacial .grading-swatch {
+  border-color: rgba(35, 31, 26, 0.22);
+}
+
+.grading-swatch:hover {
+  transform: scale(1.16);
+}
+
+.grading-swatch.active {
+  transform: scale(1.2);
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-1) 35%, transparent);
+}
+
+/* Archival Tier Grade Badges (S+ / S / A+ / A) */
+.grade-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(128, 114, 96, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.grade-core {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  color: var(--cta-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.grade-s-plus .grade-core {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+}
+
+.grade-s .grade-core {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+}
+
+.grade-a-plus .grade-core {
+  background: var(--accent-3);
+}
+
+.grade-a .grade-core {
+  background: color-mix(in srgb, var(--text-muted) 65%, transparent);
+}
+
+.grade-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Magnetic Button Base */
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s var(--ease-liquid), box-shadow 0.25s ease;
+}
+
+.magnetic-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 760px) {
+  .grading-bar {
+    display: none;
+  }
+}

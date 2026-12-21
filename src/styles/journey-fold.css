@@ -1,0 +1,373 @@
+/* Origami Paper Folding, Unfolding, Slicing & Gliding Journey Timeline */
+
+.journey-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.journey-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.journey-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Horizontal Gliding Chapter Stepper */
+.journey-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 0.35rem;
+  border-radius: 12px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--paper-rule);
+  box-shadow: var(--sheet-shadow);
+  overflow: hidden;
+}
+
+.journey-stepper-glide {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  width: calc((100% - 0.7rem) / 6);
+  border-radius: 8px;
+  background: var(--pill-bg);
+  border: 1px solid color-mix(in srgb, var(--accent-1) 48%, var(--paper-rule));
+  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+  pointer-events: none;
+}
+
+.journey-step-btn {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: none;
+  padding: 0.52rem 0.35rem;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
+  color: var(--text-muted);
+  font-family: inherit;
+  transition: color 0.24s ease;
+}
+
+.journey-step-btn:hover,
+.journey-step-btn.active {
+  color: var(--text-main);
+}
+
+.journey-step-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  color: var(--accent-1);
+}
+
+.journey-step-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Folded Spine Stack */
+.fold-spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 1.75rem;
+}
+
+.fold-spine::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--accent-1) 0,
+    var(--accent-1) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+  opacity: 0.55;
+}
+
+.fold-item {
+  position: relative;
+  perspective: 1100px;
+}
+
+.fold-node {
+  position: absolute;
+  left: -1.75rem;
+  top: 1.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  background: var(--paper-sheet);
+  border: 2px solid var(--paper-rule-strong);
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.35s var(--ease-liquid);
+}
+
+.fold-item.is-open .fold-node {
+  background: var(--accent-1);
+  border-color: var(--accent-1);
+  transform: rotate(135deg) scale(1.08);
+}
+
+/* Individual Folded Paper Sheet */
+.fold-sheet {
+  border-radius: 14px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--paper-rule);
+  box-shadow: var(--sheet-shadow);
+  overflow: hidden;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.fold-item.is-open .fold-sheet {
+  border-color: color-mix(in srgb, var(--accent-1) 48%, var(--paper-rule));
+  box-shadow: var(--sheet-shadow-hover);
+}
+
+/* Paper Header Flap (Always Visible) */
+.fold-header {
+  width: 100%;
+  background: var(--paper-raised);
+  border: none;
+  padding: 0.92rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.22s ease;
+}
+
+.fold-header:hover {
+  background: color-mix(in srgb, var(--accent-1) 5%, var(--paper-raised));
+}
+
+.fold-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.fold-stage-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.24rem 0.52rem;
+  border-radius: 5px;
+  background: var(--pill-bg);
+  color: var(--accent-1);
+  border: 1px solid var(--paper-rule);
+  white-space: nowrap;
+}
+
+.fold-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.fold-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fold-org {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.fold-header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.fold-period {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.fold-chevron {
+  color: var(--accent-1);
+  transition: transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.fold-item.is-open .fold-chevron {
+  transform: rotate(180deg);
+}
+
+/* Hinged 3D Unfolding Lower Leaf */
+.fold-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.48s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.fold-item.is-open .fold-body-wrap {
+  grid-template-rows: 1fr;
+}
+
+.fold-body-clip {
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.fold-body-leaf {
+  position: relative;
+  border-top: 1px dashed var(--paper-rule-strong);
+  background:
+    linear-gradient(to bottom, rgba(16, 12, 8, 0.12), transparent 18px),
+    var(--paper-sheet);
+  padding: 1.05rem 1.2rem 1.15rem;
+  transform-origin: top center;
+  transform: rotateX(-52deg);
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.34s ease;
+}
+
+.theme-glacial .fold-body-leaf {
+  background:
+    linear-gradient(to bottom, rgba(58, 48, 36, 0.08), transparent 18px),
+    var(--paper-sheet);
+}
+
+.fold-item.is-open .fold-body-leaf {
+  transform: rotateX(0deg);
+  opacity: 1;
+}
+
+/* Split-Slice Gliding Content Reveal */
+.slice-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.slice-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transform: translate3d(-18px, 0, 0);
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.2, 0.9, 0.25, 1) 0.08s,
+    opacity 0.35s ease 0.08s;
+}
+
+.slice-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-left: 1.1rem;
+  border-left: 1px dashed var(--paper-rule);
+  transform: translate3d(18px, 0, 0);
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.2, 0.9, 0.25, 1) 0.12s,
+    opacity 0.35s ease 0.12s;
+}
+
+.fold-item.is-open .slice-left,
+.fold-item.is-open .slice-right {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.slice-summary {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.slice-highlights-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+
+.slice-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.slice-highlights li {
+  position: relative;
+  padding-left: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.slice-highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 5px;
+  height: 2px;
+  background: var(--accent-1);
+}
+
+@media (max-width: 820px) {
+  .journey-stepper {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .journey-stepper-glide {
+    display: none;
+  }
+  .journey-step-btn.active {
+    background: var(--pill-bg);
+  }
+  .slice-grid {
+    grid-template-columns: 1fr;
+  }
+  .slice-right {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--paper-rule);
+  }
+  .fold-period {
+    display: none;
+  }
+}

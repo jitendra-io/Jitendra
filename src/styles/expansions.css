@@ -1,0 +1,409 @@
+/* Expansion Folios (Queue Lab, Spec Dossier, Studio Colophon) */
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  letter-spacing: -0.025em;
+}
+
+/* 10 / Queue Simulator */
+.queue-section,
+.specs-section,
+.studio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.queue-controls-card {
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: default;
+}
+
+.queue-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.queue-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.queue-control-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.queue-control-label input[type='range'] {
+  width: 82px;
+  accent-color: var(--accent-1);
+}
+
+.queue-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.queue-stat-chip {
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  background: var(--paper-sheet);
+  border: 1px solid var(--paper-rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.queue-stat-chip strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.queue-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.queue-lane {
+  padding: 0.95rem;
+  min-height: 220px;
+  gap: 0.65rem;
+  justify-content: flex-start;
+  cursor: default;
+}
+
+.queue-lane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+  border-bottom: 1px dashed var(--paper-rule);
+  padding-bottom: 0.5rem;
+}
+
+.queue-job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.queue-job {
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  background: var(--paper-stack);
+  border: 1px solid var(--paper-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+}
+
+.queue-job-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-main);
+}
+
+.queue-job-meta {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.queue-job.status-active {
+  border-color: var(--accent-1);
+}
+
+.queue-job.status-done {
+  border-color: var(--accent-2);
+}
+
+.queue-job.status-dlq {
+  border-color: #b87c72;
+}
+
+.queue-empty {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  opacity: 0.65;
+  padding: 0.75rem 0;
+}
+
+/* 11 / Engineering Spec Dossier */
+.specs-header-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.specs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.specs-sheet {
+  padding: 1.5rem;
+  gap: 1.35rem;
+  cursor: default;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.spec-block {
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: var(--paper-stack);
+  border: 1px solid var(--paper-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.spec-block-title {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+}
+
+.spec-block p {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.specs-checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--paper-rule);
+}
+
+.spec-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.spec-check-item svg {
+  color: var(--accent-2);
+  flex-shrink: 0;
+}
+
+/* 12 / Studio Colophon & Reading Log */
+.studio-top-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: 1rem;
+}
+
+.studio-card {
+  gap: 0.9rem;
+  cursor: default;
+}
+
+.studio-clock-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent-1);
+}
+
+.studio-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.principle-item {
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  background: var(--paper-stack);
+  border: 1px solid var(--paper-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.principle-item h4 {
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.principle-item p {
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.reading-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.reading-item {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--paper-stack);
+  border: 1px solid var(--paper-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.reading-item-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.reading-item strong {
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.reading-item span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* GitHub Language Breakdown Bar */
+.gh-lang-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--paper-rule);
+}
+
+.gh-lang-bar {
+  display: flex;
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--paper-rule);
+  background: var(--paper-stack);
+}
+
+.gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.gh-lang-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 0.3rem;
+}
+
+/* Project Deck Category Filter Bar */
+.deck-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.deck-filter-pill {
+  font-size: 0.74rem;
+  padding: 0.35rem 0.72rem;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .queue-lanes,
+  .queue-stats-row,
+  .specs-grid,
+  .specs-checklist,
+  .studio-top-grid,
+  .studio-principles-grid,
+  .reading-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Clean PDF / Print Output for Spec Dossier */
+@media print {
+  .paper-backdrop,
+  .glass-nav,
+  .spatial-radar,
+  .level-hud,
+  .edge-portal,
+  .cursor-dot,
+  .cursor-ring,
+  .xp-toast,
+  .specs-actions {
+    display: none !important;
+  }
+  .app-shell.spatial-mode,
+  .spatial-viewport,
+  .spatial-stage,
+  .spatial-chamber {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    padding: 0 !important;
+  }
+  .spatial-chamber.is-distant {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
