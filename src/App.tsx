@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 import { PROFILE, SLIDING_GRID_DECK, type ThemeMode } from './data/portfolio';
 import { CHAMBERS, type ChamberMeta } from './data/chambers';
-import { PaperBackdrop } from './components/PaperBackdrop';
-import { LiquidCursor } from './components/LiquidCursor';
+
+
 import { SpatialViewport } from './components/SpatialViewport';
 import { SpatialRadar } from './components/SpatialRadar';
 import { SlidingGrid } from './components/SlidingGrid';
@@ -35,7 +35,7 @@ import { LevelHud } from './components/LevelHud';
 import { SkillLevels } from './components/SkillLevels';
 import { GradientMoodBar, type WaterGrading } from './components/GradientMoodBar';
 import { MagneticButton } from './components/MagneticButton';
-import { GradeBadge } from './components/GradeBadge';
+
 import './styles/liquid.css';
 import './styles/spatial.css';
 import './styles/3d-levels.css';
@@ -44,6 +44,7 @@ import './styles/paper-arch.css';
 import './styles/expansions.css';
 import './styles/journey-fold.css';
 import './styles/journey-road.css';
+import './styles/night.css';
 
 const GithubIcon: React.FC<{ size?: number }> = ({ size = 18 }) => (
   <svg
@@ -136,34 +137,15 @@ export const App: React.FC = () => {
       case 'surface':
         return (
           <div className="chamber-stack">
-            <section className="hero-panel liquid-surface">
-              <div className="hero-orb" aria-hidden="true">
-                <div className="hero-folio-photo">
-                  {avatarError ? (
-                    <span className="hero-folio-initials">JKM</span>
-                  ) : (
-                    <img
-                      src={`https://github.com/${PROFILE.handle}.png?size=400`}
-                      alt={`${PROFILE.name} GitHub avatar`}
-                      onError={() => setAvatarError(true)}
-                      loading="eager"
-                    />
-                  )}
-                </div>
-              </div>
-              <div className="status-badge">
-                <span className="pulse-dot" />
-                Architectural Folio • @{PROFILE.handle}
-                <GradeBadge grade="S+" label="Systems" />
-              </div>
-              <h1 className="hero-title">
-                {PROFILE.name}
-                <span className="gradient-water"> — {PROFILE.role}</span>
-              </h1>
-              <p className="hero-bio">{PROFILE.bio}</p>
+            <section className="intro">
+<div className="identity">
+<small>●　Bhubaneswar, India</small>
+<h1>Jitendra<br/>Kumar Mishra<span>.</span></h1>
+<h2>{PROFILE.role}</h2>
+<p>{PROFILE.bio}</p>
               <div className="hero-actions">
                 <MagneticButton onClick={() => navigateTo(CHAMBERS[1])}>
-                  Enter Projects Chamber
+                  Explore projects →
                 </MagneticButton>
                 <a
                   href={PROFILE.github}
@@ -178,7 +160,19 @@ export const App: React.FC = () => {
                   {copied ? 'Copied' : 'Copy Email'}
                 </button>
               </div>
-            </section>
+            </div>
+<div className="orbit">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<g transform="rotate(-24 200 200)" fill="none" stroke="currentColor" strokeWidth=".8">
+{Array.from({length:23},(_,i)=><ellipse key={i} cx="200" cy="200" rx={12+i*6} ry="156" opacity=".42"/>)}
+{Array.from({length:17},(_,i)=><ellipse key={i} cx="200" cy={200+(i-8)*18} rx={Math.sqrt(156**2-((i-8)*18)**2)} ry="11" opacity=".3"/>)}
+<ellipse cx="200" cy="200" rx="214" ry="61" strokeWidth="2"/>
+<circle cx="200" cy="200" r="185" strokeDasharray="2 8"/>
+</g></svg>
+{avatarError ? <b>JKM</b> : <img src={'https://github.com/'+PROFILE.handle+'.png?size=400'} onError={()=>setAvatarError(true)} alt={PROFILE.name}/>}
+{[2,9,3].map((n,i)=><button key={n} onClick={()=>navigateTo(CHAMBERS[n])}>{['Topology','Queue lab','Terminal'][i]} ↗</button>)}
+</div></section>
+<div className="directory">{CHAMBERS.slice(1).map((c,i)=><button key={c.id} onClick={()=>navigateTo(c)}><small>{String(i+2).padStart(2,'0')}</small>{c.title}<span>↗</span></button>)}</div>
             <FolioMetricsStrip />
             <GitHubActivityCharts />
             <LocationGlobe theme={theme} grading={grading} />
@@ -262,8 +256,8 @@ export const App: React.FC = () => {
       className={`app-shell spatial-mode theme-${theme} grading-${grading}`}
       style={{ '--chamber-glow': activeChamber.accentShift } as React.CSSProperties}
     >
-      <PaperBackdrop />
-      <LiquidCursor />
+
+
 
       {/* Floating Spatial HUD Navbar */}
       <header className="glass-nav spatial-nav">
@@ -335,3 +329,4 @@ export const App: React.FC = () => {
 };
 
 export default App;
+

@@ -13,16 +13,15 @@ export const SpatialRadar: React.FC<SpatialRadarProps> = ({
   visitedIds = [],
   onSelect,
 }) => {
+  const [expanded,setExpanded] = React.useState(false);
   const visitedCount = new Set([...visitedIds, activeChamber.id]).size;
 
   return (
     <aside className="spatial-radar" aria-label="Spatial navigation mini-map">
-      <div className="radar-header">
+      <button className="radar-header" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}>
         <Compass size={13} className="brand-drop" />
-        <span>{activeChamber.depthTag}</span>
-      </div>
-
-      <div className="radar-grid">
+        <span>Map · {activeChamber.depthTag} {expanded ? "−" : "+"}</span>
+      </button><div hidden={!expanded}><div className="radar-grid">
         {CHAMBERS.map((chamber) => {
           const isActive = chamber.id === activeChamber.id;
           const isVisited = visitedIds.includes(chamber.id);
@@ -30,7 +29,7 @@ export const SpatialRadar: React.FC<SpatialRadarProps> = ({
             <button
               key={chamber.id}
               type="button"
-              onClick={() => onSelect(chamber)}
+              onClick={() => {onSelect(chamber);setExpanded(false)}}
               className={`radar-cell ${isActive ? 'active' : ''} ${
                 isVisited && !isActive ? 'visited' : ''
               }`}
@@ -51,6 +50,7 @@ export const SpatialRadar: React.FC<SpatialRadarProps> = ({
           {visitedCount}/{CHAMBERS.length} mapped • Swipe / Shift+Arrows
         </span>
       </div>
-    </aside>
+    </div></aside>
   );
 };
+

@@ -121,7 +121,7 @@ export const SpatialViewport: React.FC<SpatialViewportProps> = ({
                 left: `${chamber.col * 100}vw`,
                 top: `${chamber.row * 100}vh`,
               }}
-              aria-hidden={!isActive}
+              aria-hidden={!isActive} inert={!isActive}
             >
               <div className="chamber-scroll-inner">{renderChamber(chamber.id)}</div>
             </section>
@@ -173,3 +173,4 @@ export const SpatialViewport: React.FC<SpatialViewportProps> = ({
     </div>
   );
 };
+
